@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>五子棋 · 人机对战</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">五</span>
+        <div>
+          <h1>五子棋</h1>
+          <p>人机对战 · 15×15</p>
+        </div>
+      </div>
+      <div id="status" class="status" aria-live="polite">轮到黑方</div>
+    </header>
+
+    <main class="layout">
+      <section class="board-area">
+        <div class="player-bar black-bar">
+          <div class="avatar black">黑</div>
+          <div class="player-info">
+            <strong id="black-label">你 · 黑方</strong>
+            <span id="black-think" class="think-tag" hidden>思考中…</span>
+          </div>
+          <span id="black-time" class="clock">00:00</span>
+        </div>
+
+        <div class="board-shell">
+          <div id="board" class="board" role="application" aria-label="五子棋棋盘">
+            <canvas id="board-canvas"></canvas>
+            <div id="markers" class="markers"></div>
+            <div id="stones" class="stones"></div>
+          </div>
+        </div>
+
+        <div class="player-bar white-bar">
+          <div class="avatar white">白</div>
+          <div class="player-info">
+            <strong id="white-label">电脑 · 白方</strong>
+            <span id="white-think" class="think-tag" hidden>思考中…</span>
+          </div>
+          <span id="white-time" class="clock">00:00</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>对局设置</h2>
+          <div class="field">
+            <label for="level">电脑难度</label>
+            <select id="level">
+              <option value="easy">简单 · 轻松练手</option>
+              <option value="normal" selected>普通 · 有来有回</option>
+              <option value="hard">困难 · 认真对弈</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="side">我方执子</label>
+            <select id="side">
+              <option value="1" selected>执黑 · 先手</option>
+              <option value="2">执白 · 后手</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button id="btn-undo" type="button">悔棋</button>
+            <button id="btn-hint" type="button">提示</button>
+          </div>
+          <button id="btn-restart" class="primary" type="button">重新开局</button>
+          <label class="switch">
+            <input id="sound" type="checkbox" checked>
+            <span>落子音效</span>
+          </label>
+        </div>
+
+        <div class="panel moves-panel">
+          <h2>棋谱 <span id="move-count" class="muted">0 步</span></h2>
+          <div id="moves" class="moves-list"></div>
+        </div>
+
+        <div class="panel info-panel">
+          <p id="engine-info">准备就绪，点击棋盘交叉点落子</p>
+          <p class="tips">规则：无禁手，横、竖、斜任一方向先连成五子及以上者获胜；棋盘落满则和棋。</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="src/engine.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
